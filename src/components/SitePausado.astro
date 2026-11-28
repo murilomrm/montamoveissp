@@ -1,0 +1,13 @@
+---
+// Aviso de agenda fechada. Só aparece quando o fluxo "MMSP | Cobrança Paulo" marca o atendimento como pausado
+// (lógica em src/lib/tracking.ts). Sem JavaScript ou sem resposta do n8n, nunca aparece.
+---
+<dialog
+  id="site-pausado"
+  aria-labelledby="site-pausado-titulo"
+  class="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg bg-white p-6 text-center text-texto shadow-xl backdrop:bg-primaria/75"
+>
+  <p id="site-pausado-titulo" class="text-xl font-semibold text-primaria">Agenda fechada no momento</p>
+  <p class="mt-2">Estamos sem horários para novos orçamentos. Volte em alguns dias.</p>
+  <button type="button" data-fecha class="btn-borda mt-5 w-full px-3 py-3">Fechar</button>
+</dialog>

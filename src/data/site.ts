@@ -5,6 +5,8 @@ export const site = {
   telefoneExibicao: "(11) 97057-7180",
   // Cada clique no WhatsApp vira uma execução neste webhook do n8n (fluxo "MMSP | Cliques WhatsApp do site"), para contar quantos contatos vão para o Paulo.
   webhookContagem: "https://cliente-xyz-n8n.cfgkgd.easypanel.host/webhook/mmsp-clique-whatsapp",
+  // Status do atendimento (fluxo "MMSP | Cobrança Paulo"). Responde {pausado: true|false}. Pausado: o clique no WhatsApp mostra o aviso de agenda fechada (src/components/SitePausado.astro). Se o n8n não responder, o site segue normal.
+  webhookStatus: "https://cliente-xyz-n8n.cfgkgd.easypanel.host/webhook/mmsp-status",
   temEmail: false, // sem e-mail nesta fase. Nenhum componente deve exibir e-mail enquanto for false
   email: "",
   temCnpj: false, // vira true quando o MEI for aberto. Enquanto false, nenhum texto pode mencionar nota fiscal

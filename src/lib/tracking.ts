@@ -81,6 +81,23 @@ export function iniciarTrackingGlobal(): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
 
+  // Atendimento pausado (fluxo "MMSP | Cobrança Paulo"): consulta uma vez ao abrir a página.
+  // Qualquer falha ou demora conta como "não pausado": o site nunca perde lead por causa do n8n.
+  let pausado = false;
+  const avisoPausa = document.getElementById("site-pausado") as HTMLDialogElement | null;
+  if (site.webhookStatus && avisoPausa && typeof fetch === "function") {
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = window.setTimeout(() => ctrl?.abort(), 2500);
+    fetch(site.webhookStatus, { cache: "no-store", signal: ctrl?.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { pausado = !!(d && d.pausado === true); })
+      .catch(() => { pausado = false; })
+      .finally(() => window.clearTimeout(timer));
+    avisoPausa.addEventListener("click", (e) => {
+      if (e.target === avisoPausa || (e.target as HTMLElement | null)?.closest("[data-fecha]")) avisoPausa.close();
+    });
+  }
+
   // Caixinha do valor mínimo (src/components/ConfirmaMinimo.astro). Se ela existir, o clique no WhatsApp
   // para nela: só quem responde "Sim" segue para a conversa, e só aí dispara clique_whatsapp (conversão do Ads).
   // Quem já confirmou nesta sessão vai direto.
@@ -125,6 +142,11 @@ export function iniciarTrackingGlobal(): void {
     const alvo = (e.target as HTMLElement | null)?.closest("a") as HTMLAnchorElement | null;
     if (!alvo) return;
     if (alvo.hasAttribute("data-wa")) {
+      if (pausado && avisoPausa && typeof avisoPausa.showModal === "function") {
+        e.preventDefault();
+        avisoPausa.showModal();
+        return;
+      }
       if (dialogo && typeof dialogo.showModal === "function" && !jaConfirmou()) {
         e.preventDefault();
         pendente = alvo;
