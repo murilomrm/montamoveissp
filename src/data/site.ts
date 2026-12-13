@@ -4,9 +4,9 @@ export const site = {
   whatsapp: "5511970577180", // Paulo, montador parceiro, atende direto (desde 2026-11-17; antes era o chip da MMSP 5511982043902)
   telefoneExibicao: "(11) 97057-7180",
   // Cada clique no WhatsApp vira uma execução neste webhook do n8n (fluxo "MMSP | Cliques WhatsApp do site"), para contar quantos contatos vão para o Paulo.
-  webhookContagem: "https://cliente-xyz-n8n.cfgkgd.easypanel.host/webhook/mmsp-clique-whatsapp",
+  webhookContagem: "https://n8n.quickresults.ai/webhook/mmsp-clique-whatsapp",
   // Status do atendimento (fluxo "MMSP | Cobrança Paulo"). Responde {pausado: true|false}. Pausado: o clique no WhatsApp mostra o aviso de agenda fechada (src/components/SitePausado.astro). Se o n8n não responder, o site segue normal.
-  webhookStatus: "https://cliente-xyz-n8n.cfgkgd.easypanel.host/webhook/mmsp-status",
+  webhookStatus: "https://n8n.quickresults.ai/webhook/mmsp-status",
   temEmail: false, // sem e-mail nesta fase. Nenhum componente deve exibir e-mail enquanto for false
   email: "",
   temCnpj: false, // vira true quando o MEI for aberto. Enquanto false, nenhum texto pode mencionar nota fiscal
@@ -23,7 +23,7 @@ export const site = {
   // Recebe o código curto que vai na mensagem do WhatsApp de quem veio do Google Ads (src/lib/codigo.ts).
   // Liga o clique do anúncio ao serviço fechado: o n8n guarda código + gclid e o script do Google Ads
   // envia a venda como conversão. Vazio desliga tudo (a mensagem volta a sair sem código).
-  webhookCliques: "https://cliente-xyz-n8n.cfgkgd.easypanel.host/webhook/mmsp-clique",
+  webhookCliques: "https://n8n.quickresults.ai/webhook/mmsp-clique",
   mensagemWhatsappPadrao: "Olá! Quero um orçamento de montagem de móveis.",
 
   // REGRA FIXA: nunca true. Nenhuma página exibe tabela de preço. Todo CTA de preço leva ao WhatsApp.
